@@ -99,18 +99,22 @@ class _Ambient:
 
 
 cuda = _Ambient("cuda")
-"""``numba_cuda_mlir.cuda`` inside a compiled provider: ``cuda.local.array(N, float64)``."""
+"""modax's ``cuda`` inside a compiled provider: ``cuda.local.array(N, float64)``.
+
+``numba_cuda_mlir.cuda`` on a GPU and modax's plain-numba stand-in on its CPU
+target (``modax.device``)."""
 
 float64 = _Ambient("float64")
-"""The working real type: ``numba_cuda_mlir.types.float32`` inside a compiled provider,
-since the kernels work in single precision, and ``numpy.float64`` on the host."""
+"""The working real type: the numba type of the kernels' precision inside a
+compiled provider (``float32``, since the kernels work in single precision on
+every target) and ``numpy.float64`` on the host."""
 
 
 def _device_names():
-    from numba_cuda_mlir import cuda as cuda_module
-    from numba_cuda_mlir import types as cuda_types
+    from discoeb.solver._kernel import modax
 
-    return {"cuda": cuda_module, "float64": cuda_types.float32}
+    device = modax().device
+    return {"cuda": device.cuda, "float64": device.real_type()}
 
 
 _HOST_NAMES = {

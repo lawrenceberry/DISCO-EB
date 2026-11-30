@@ -42,12 +42,12 @@ N_PARAM = WIDEST_LAYOUT.n
 
 
 def _cuda_available() -> bool:
-    """Whether numba-CUDA sees a GPU, for tests that launch a kernel directly."""
+    """Whether a kernel can launch here: numba-CUDA sees a GPU, or modax compiles for the CPU."""
 
     try:
-        from numba_cuda_mlir import cuda
+        from modax import device
 
-        return bool(cuda.is_available())
+        return bool(device.available())
     except Exception:
         return False
 

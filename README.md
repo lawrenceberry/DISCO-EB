@@ -46,7 +46,14 @@ DISCO-EB is a **differentiable linear Einstein-Boltzmann solver** for cosmology,
 pip install "disco-eb[cuda13]"   # or [cuda12], which Python 3.10 or older GPUs need
 ```
 
-A GPU is required to run the E-B solve. Whilst the matter power spectrum is included in this package, CMB observables live in a separate package, [DISCO-CMB](https://github.com/lawrenceberry/DISCO-CMB).
+The E-B solve runs on an NVIDIA GPU. Whilst the matter power spectrum is included in this package, CMB observables live in a separate package, [DISCO-CMB](https://github.com/lawrenceberry/DISCO-CMB).
+
+Without a GPU the solve runs on the CPU, one thread per core, through [modax](https://github.com/lawrenceberry/modax)'s CPU target. The kernels then compile with plain numba, in single precision as on a GPU. The derivatives need numba 0.61, which the Enzyme toolchain reads:
+
+```bash
+pip install disco-eb "numba==0.61.2" "llvmlite==0.44.0" "numpy<2.3"
+export MODAX_TARGET=cpu JAX_PLATFORMS=cpu   # beside an installed CUDA stack
+```
 
 <!-- end:install -->
 

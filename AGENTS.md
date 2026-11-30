@@ -73,7 +73,33 @@ release with everything the solver uses. To develop against a modax checkout,
 replace `site-packages/numba_enzyme` by a
 symlink into a checkout, since a later sync uninstalls through it.
 numba-enzyme-cuda's CPU-only cap on numba and llvmlite is lifted by
-`override-dependencies`, since only the CUDA backend is used.
+`override-dependencies`, since the project's environment uses the CUDA
+backend.
+
+The solve also runs on the CPU, through modax's CPU target
+(`MODAX_TARGET=cpu`, or no numba-CUDA installed). Its Enzyme derivatives
+need the capped versions, so that environment is made apart from the
+project's, `--no-config` keeping the override out of it:
+
+```bash
+export UV_PROJECT_ENVIRONMENT=.venv-cpu
+uv sync
+uv pip install --no-config --python .venv-cpu/bin/python \
+    "numba==0.61.2" "llvmlite==0.44.0" "numpy==2.2.6"
+MODAX_TARGET=cpu JAX_PLATFORMS=cpu uv run --no-sync pytest tests -rs
+```
+
+With a newer numba Enzyme cannot run, and modax's CPU target has no other
+derivatives: the solve raises an error that names the pins. On that
+target the kernels are plain numba in single precision, as on a GPU, and
+modax's Enzyme sweeps differentiate in double and round. The device names
+of a provider (`_component._device_names`) come from `modax.device`. The
+tests marked
+`gpu` run there too, since `tests/helpers._cuda_available` asks
+`modax.device.available()`. `modax.device` and `modax.target` come with
+modax's CPU target, which is on modax's `cpu-amd` branch until a release
+carries it: `uv pip install --no-config --no-deps -e ../modax` with that
+branch checked out.
 
 Tests use `pytest-benchmark`. The spectrum benchmarks time a *fresh* batch
 after warming up on a distinct one, so the thermal history is included, as in
@@ -512,7 +538,9 @@ their redshifts, and keep `tau` where they need a distance.
 
 ## Important Notes
 
-- **GPU required:** the solve needs a CUDA GPU. The host-only tests do not.
+- **GPU or CPU:** the solve runs on a CUDA GPU or on the CPU through
+  modax's CPU target, in single precision on both. The host-only tests need
+  neither.
 - **JAX 64-bit:** `import discoeb` enables `jax_enable_x64` and turns off
   JAX's GPU preallocation (`_jax_config.py`, imported first), since the
   kernel's local memory lies outside JAX's pool.
