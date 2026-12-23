@@ -101,8 +101,8 @@ class _Ambient:
 cuda = _Ambient("cuda")
 """modax's ``cuda`` inside a compiled provider: ``cuda.local.array(N, float64)``.
 
-``numba_cuda_mlir.cuda`` on a GPU and modax's plain-numba stand-in on its CPU
-target (``modax.device``)."""
+``numba_cuda_mlir.cuda`` on an NVIDIA GPU, modax's plain-numba stand-in on its
+CPU target and its ``numba.hip`` names on an AMD GPU (``modax.device``)."""
 
 float64 = _Ambient("float64")
 """The working real type: the numba type of the kernels' precision inside a

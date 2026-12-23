@@ -101,6 +101,17 @@ modax's CPU target, which is on modax's `cpu-amd` branch until a release
 carries it: `uv pip install --no-config --no-deps -e ../modax` with that
 branch checked out.
 
+The same branch has modax's HIP target for AMD GPUs, through `numba.hip`
+(`MODAX_TARGET=hip`). Nothing in this package names it: the kernels take
+`cuda` and the real type from `modax.device`, and `modax()` sets single
+precision there as on every target. The test suite passes on an MI300X
+(`gfx942`), where P(k) has the value an NVIDIA GPU and the CPU give. One
+test differs there: two kernels do not integrate bit for bit alike in
+float32, so `test_solve_eb_keeps_what_the_history_holds` compares them to
+1e-2 of a quantity's largest value. An AMD environment leaves NVIDIA's
+`cuda-bindings` out (modax's `docs/usage/amd.md`), so it is made apart
+from the project's, as the CPU one is.
+
 Tests use `pytest-benchmark`. The spectrum benchmarks time a *fresh* batch
 after warming up on a distinct one, so the thermal history is included, as in
 an inference iteration. `--benchmark-disable` makes `benchmark.pedantic` run
