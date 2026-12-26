@@ -36,14 +36,14 @@ dependencies = [
     # sensitivities. 0.7.0 for the solve of several blocks, set_precision,
     # fuse_stages, stage_loop, node_times and save_states, and
     # by_forward_mode(independent_rows=True), which solve_eb's reverse mode
-    # uses, and 0.8.0 for the second-order sensitivities. modax brings
-    # numba-cuda-mlir. The CPU and HIP targets (modax.device, modax.target)
-    # are on modax's `cpu-amd` branch until a release carries them: raise
-    # this floor to that release then.
-    "modax-solvers>=0.8.0",
+    # uses, 0.8.0 for the second-order sensitivities, and 0.9.0 for the CPU
+    # and HIP targets (modax.device, modax.target). modax brings
+    # numba-cuda-mlir.
+    "modax-solvers>=0.9.0",
     # 0.3.0 for the O3 prepasses the kernels need and Blackwell support,
-    # 0.4.0 for the nested jvp sweeps of a second derivative.
-    "numba-enzyme-cuda>=0.4.0",
+    # 0.4.0 for the nested jvp sweeps of a second derivative, 0.5.0 for the
+    # sweeps of the CPU and HIP targets.
+    "numba-enzyme-cuda>=0.5.0",
     # dataclass_transform, which lets a type checker read a model's
     # parameters (typing has it from 3.11)
     "typing-extensions>=4.1; python_version < '3.11'",
@@ -60,12 +60,10 @@ cuda12 = ["jax[cuda12]>=0.6.2"]
 # extra installs nothing and only `cuda12` gives a GPU-enabled JAX.
 cuda13 = ["jax[cuda13]>=0.9.1; python_version >= '3.11'"]
 # modax's extras for its CPU and HIP (AMD GPU) targets, chosen with
-# MODAX_TARGET. modax 0.8.0 has neither the targets nor the extras, so these
-# add nothing until the release that carries its `cpu-amd` branch: raise the
-# floor to it then. The override of numba and llvmlite below lifts their caps
-# in this project's own environment, not in a pip install.
-cpu = ["modax-solvers[cpu]>=0.8.0"]
-hip = ["modax-solvers[hip]>=0.8.0"]
+# MODAX_TARGET. The override of numba and llvmlite below lifts their caps in
+# this project's own environment, not in a pip install.
+cpu = ["modax-solvers[cpu]>=0.9.0"]
+hip = ["modax-solvers[hip]>=0.9.0"]
 
 [dependency-groups]
 # The docs build (Sphinx, MyST and autodoc) imports the package, so its

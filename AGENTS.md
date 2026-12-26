@@ -67,8 +67,8 @@ uv run --no-sync sphinx-build -W docs docs/_build/html   # as CI builds it
 ```
 
 Requires Python >= 3.10 (`.python-version` pins 3.13). modax-solvers and
-numba-enzyme-cuda come from PyPI, modax at 0.7.0 or later, the first
-release with everything the solver uses. To develop against a modax checkout,
+numba-enzyme-cuda come from PyPI, modax at 0.9.0 or later, the first
+release with the CPU and HIP targets. To develop against a modax checkout,
 `uv pip install --no-deps -e ../modax`, which the next `uv sync` undoes. Never
 replace `site-packages/numba_enzyme` by a
 symlink into a checkout, since a later sync uninstalls through it.
@@ -96,12 +96,9 @@ modax's Enzyme sweeps differentiate in double and round. The device names
 of a provider (`_component._device_names`) come from `modax.device`. The
 tests marked
 `gpu` run there too, since `tests/helpers._cuda_available` asks
-`modax.device.available()`. `modax.device` and `modax.target` come with
-modax's CPU target, which is on modax's `cpu-amd` branch until a release
-carries it: `uv pip install --no-config --no-deps -e ../modax` with that
-branch checked out.
+`modax.device.available()`.
 
-The same branch has modax's HIP target for AMD GPUs, through `numba.hip`
+modax also has a HIP target for AMD GPUs, through `numba.hip`
 (`MODAX_TARGET=hip`). Nothing in this package names it: the kernels take
 `cuda` and the real type from `modax.device`, and `modax()` sets single
 precision there as on every target. The test suite passes on an MI300X
