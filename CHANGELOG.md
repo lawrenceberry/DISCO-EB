@@ -5,6 +5,32 @@ Releases are cut by python-semantic-release from the Conventional Commits on
 
 <!-- version list -->
 
+## v2.7.0 (2026-12-26)
+
+### Build System
+
+- **deps**: Require modax-solvers 0.9.0
+  ([`adb5eaa`](https://github.com/cosmo-sims/DISCO-EB/commit/adb5eaae1c4a654a2566a38b9ce3b83ffdc55e3e))
+
+### Documentation
+
+- Say how the solve reaches AMD GPUs
+  ([`fa1d645`](https://github.com/cosmo-sims/DISCO-EB/commit/fa1d64559c841cde597aead7f265c10c690a7ae8))
+
+### Features
+
+- Add cpu and hip extras
+  ([`f8a2119`](https://github.com/cosmo-sims/DISCO-EB/commit/f8a2119e6a35ab57f79c08abb30d03c3645bdec8))
+
+- Solve on the CPU through modax's CPU target
+  ([`78f5351`](https://github.com/cosmo-sims/DISCO-EB/commit/78f535194a743acafeb8196cc4d1904dbfa0b347))
+
+### Testing
+
+- Let two kernels differ on AMD
+  ([`8afad7a`](https://github.com/cosmo-sims/DISCO-EB/commit/8afad7a273754783cc1b62558eef28dd994bd2de))
+
+
 ## v2.6.1 (2026-12-21)
 
 ### Bug Fixes

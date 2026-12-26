@@ -1097,7 +1097,7 @@ wheels = [
 
 [[package]]
 name = "disco-eb"
-version = "2.6.1"
+version = "2.7.0"
 source = { editable = "." }
 dependencies = [
     { name = "jax", version = "0.6.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },

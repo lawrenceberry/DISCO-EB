@@ -1,6 +1,6 @@
 [project]
 name = "disco-eb"
-version = "2.6.1"
+version = "2.7.0"
 description = "A differentiable linear Einstein-Boltzmann solver for cosmology, on the GPU"
 readme = "README.md"
 requires-python = ">=3.10"
