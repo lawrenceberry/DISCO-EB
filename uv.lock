@@ -1111,12 +1111,18 @@ dependencies = [
 ]
 
 [package.optional-dependencies]
+cpu = [
+    { name = "modax-solvers" },
+]
 cuda12 = [
     { name = "jax", version = "0.6.2", source = { registry = "https://pypi.org/simple" }, extra = ["cuda12"], marker = "python_full_version < '3.11'" },
     { name = "jax", version = "0.10.2", source = { registry = "https://pypi.org/simple" }, extra = ["cuda12"], marker = "python_full_version >= '3.11'" },
 ]
 cuda13 = [
     { name = "jax", version = "0.10.2", source = { registry = "https://pypi.org/simple" }, extra = ["cuda13"], marker = "python_full_version >= '3.11'" },
+]
+hip = [
+    { name = "modax-solvers" },
 ]
 
 [package.dev-dependencies]
@@ -1155,11 +1161,13 @@ requires-dist = [
     { name = "jax", extras = ["cuda12"], marker = "extra == 'cuda12'", specifier = ">=0.6.2" },
     { name = "jax", extras = ["cuda13"], marker = "python_full_version >= '3.11' and extra == 'cuda13'", specifier = ">=0.9.1" },
     { name = "modax-solvers", specifier = ">=0.8.0" },
+    { name = "modax-solvers", extras = ["cpu"], marker = "extra == 'cpu'", specifier = ">=0.8.0" },
+    { name = "modax-solvers", extras = ["hip"], marker = "extra == 'hip'", specifier = ">=0.8.0" },
     { name = "numba-enzyme-cuda", specifier = ">=0.4.0" },
     { name = "numpy", specifier = ">=2.2.6" },
     { name = "typing-extensions", marker = "python_full_version < '3.11'", specifier = ">=4.1" },
 ]
-provides-extras = ["cuda12", "cuda13"]
+provides-extras = ["cuda12", "cuda13", "cpu", "hip"]
 
 [package.metadata.requires-dev]
 dev = [

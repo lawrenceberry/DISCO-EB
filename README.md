@@ -49,9 +49,16 @@ pip install "disco-eb[cuda13]"   # or [cuda12], which Python 3.10 or older GPUs 
 In this case, the E-B solve runs on an NVIDIA CUDA GPU. However, the package also supports CPUs and AMD HIP GPUs:
 
 ```bash
+pip install "disco-eb[cpu]"
 export MODAX_TARGET=cpu JAX_PLATFORMS=cpu   # run on CPU only, no GPU required
-export MODAX_TARGET=hip JAX_PLATFORMS=gpu   # run on an AMD HIP GPU
 ```
+
+```bash
+pip install "disco-eb[hip]"
+export MODAX_TARGET=hip   # run on an AMD HIP GPU
+```
+
+AMD GPUs also need ROCm 10.0 and an environment without NVIDIA's `cuda-bindings`. [modax's AMD guide](https://github.com/lawrenceberry/modax/blob/cpu-amd/docs/usage/amd.md) gives the commands.
 
 Whilst the matter power spectrum is included in this package, CMB observables live in a separate package, [DISCO-CMB](https://github.com/lawrenceberry/DISCO-CMB).
 

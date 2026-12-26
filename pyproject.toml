@@ -59,6 +59,13 @@ cuda12 = ["jax[cuda12]>=0.6.2"]
 # JAX's CUDA 13 build starts after it dropped Python 3.10, so on 3.10 this
 # extra installs nothing and only `cuda12` gives a GPU-enabled JAX.
 cuda13 = ["jax[cuda13]>=0.9.1; python_version >= '3.11'"]
+# modax's extras for its CPU and HIP (AMD GPU) targets, chosen with
+# MODAX_TARGET. modax 0.8.0 has neither the targets nor the extras, so these
+# add nothing until the release that carries its `cpu-amd` branch: raise the
+# floor to it then. The override of numba and llvmlite below lifts their caps
+# in this project's own environment, not in a pip install.
+cpu = ["modax-solvers[cpu]>=0.8.0"]
+hip = ["modax-solvers[hip]>=0.8.0"]
 
 [dependency-groups]
 # The docs build (Sphinx, MyST and autodoc) imports the package, so its
