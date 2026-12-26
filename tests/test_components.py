@@ -471,10 +471,16 @@ def test_settings_are_class_attributes_loaded_from_the_environment(monkeypatch):
     monkeypatch.setenv("DISCO_LMAX_T", "seven")
     with pytest.raises(ValueError, match="not a int"):
         load_setting("LMAX_T", 3)
-    with pytest.raises(ValueError, match="UPPER_CASE"):
+    # Python before 3.12 wraps what __set_name__ raises in a RuntimeError
+    with pytest.raises((ValueError, RuntimeError)) as caught:
 
         class Lower(Component):
             lmax = Setting(3)
+
+    error = caught.value
+    if not isinstance(error, ValueError):
+        error = error.__cause__
+    assert isinstance(error, ValueError) and "UPPER_CASE" in str(error)
 
     with pytest.raises(TypeError, match="bool, int, float or str"):
         Setting([1, 2])
